@@ -7,12 +7,18 @@
   <parent>
     <groupId>io.github.paveldemyanenko</groupId>
     <artifactId>skillguard-parent</artifactId>
-    <version>0.1.0-SNAPSHOT</version>
+    <version>0.1.0</version>
   </parent>
 
   <artifactId>skillguard-spring-boot-starter</artifactId>
   <name>MCP SkillGuard Spring Boot Starter</name>
   <description>MCP SkillGuard starter aggregator</description>
+
+  <properties>
+    <maven.javadoc.skip>true</maven.javadoc.skip>
+    <maven.source.skip>true</maven.source.skip>
+    <gpg.skip>true</gpg.skip>
+  </properties>
 
   <dependencies>
     <dependency>

@@ -7,13 +7,19 @@
   <parent>
     <groupId>io.github.paveldemyanenko</groupId>
     <artifactId>skillguard-parent</artifactId>
-    <version>0.1.0-SNAPSHOT</version>
+    <version>0.1.0</version>
     <relativePath>../../pom.xml</relativePath>
   </parent>
 
   <artifactId>demo-modern-app</artifactId>
   <name>Demo Modern App</name>
   <description>MCP 2026-07-28 + Native Skills + MRTR Elicitation (all 3 strategies)</description>
+
+  <properties>
+    <maven.javadoc.skip>true</maven.javadoc.skip>
+    <maven.source.skip>true</maven.source.skip>
+    <gpg.skip>true</gpg.skip>
+  </properties>
 
   <dependencies>
     <dependency>

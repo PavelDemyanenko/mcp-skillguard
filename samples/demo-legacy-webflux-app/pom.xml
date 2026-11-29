@@ -7,13 +7,19 @@
   <parent>
     <groupId>io.github.paveldemyanenko</groupId>
     <artifactId>skillguard-parent</artifactId>
-    <version>0.1.0-SNAPSHOT</version>
+    <version>0.1.0</version>
     <relativePath>../../pom.xml</relativePath>
   </parent>
 
   <artifactId>demo-legacy-webflux-app</artifactId>
   <name>Demo Legacy WebFlux App</name>
   <description>Legacy MCP (2025-11-25) Async WebFlux example with Elicitation</description>
+
+  <properties>
+    <maven.javadoc.skip>true</maven.javadoc.skip>
+    <maven.source.skip>true</maven.source.skip>
+    <gpg.skip>true</gpg.skip>
+  </properties>
 
   <dependencies>
     <dependency>

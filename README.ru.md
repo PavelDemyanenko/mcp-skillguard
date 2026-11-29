@@ -47,6 +47,8 @@ MCP SkillGuard превращает любой Spring Boot MCP-сервер в �
 </dependency>
 ```
 
+> Пока артефакты не опубликованы в Maven Central, соберите и установите локально: `./mvnw -DskipTests install`.
+
 Стартер активируется автоматически при наличии Spring AI MCP Server в classpath
 (`spring-ai-starter-mcp-server-webmvc` или `-webflux`). Без `@ComponentScan` и лишнего кода.
 
