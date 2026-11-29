@@ -48,8 +48,6 @@ instruction.
 </dependency>
 ```
 
-> Until the artifacts are published to Maven Central, build and install locally: `./mvnw -DskipTests install`.
-
 The starter activates automatically when a Spring AI MCP server is on the classpath
 (`spring-ai-starter-mcp-server-webmvc` or `-webflux`). No `@ComponentScan`, no extra code.
 
