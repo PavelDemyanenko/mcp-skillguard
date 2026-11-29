@@ -6,7 +6,7 @@ spring:
       server:
         protocol: MODERN
         modern:
-          # Минимум 32 байта; в кластере — общий секрет для всех реплик (см. README)
+          # At least 32 bytes; shared across all replicas in a cluster (see README)
           request-state-secret: ${MCP_REQUEST_STATE_SECRET:demo-only-secret-0123456789abcdef0123456789}
           request-state-ttl: 5m
 
@@ -18,28 +18,28 @@ mcp:
       mode: ENFORCE
     skills:
       - name: destructive-sql-guard
-        description: "Методология безопасного выполнения деструктивных SQL-операций (DROP, TRUNCATE, массовый DELETE)"
+        description: "Methodology for safe execution of destructive SQL operations (DROP, TRUNCATE, mass DELETE)"
         instruction-location: classpath:skills/destructive-sql-guard/SKILL.md
         references:
           - classpath:skills/destructive-sql-guard/references/backup-checklist.md
         require-confirmation: true
         elicitation-strategy: CHALLENGE_TEXT_FORM
         challenge-field-name: targetDatabase
-        challenge-prompt: "Для получения регламента введите точное имя целевой БД:"
+        challenge-prompt: "To receive the procedure, type the exact target database name:"
         allowed-tenants: []
 
       - name: repo-delete-guard
-        description: "Регламент необратимого удаления git-репозитория"
+        description: "Procedure for irreversible git repository deletion"
         instruction: |
-          1. Запросите у пользователя точное имя репозитория.
-          2. Убедитесь, что резервная копия существует.
-          3. Выполняйте удаление только после явного подтверждения.
+          1. Ask the user for the exact repository name.
+          2. Make sure a backup exists.
+          3. Delete only after explicit confirmation.
         require-confirmation: true
         elicitation-strategy: BOOLEAN_FORM
-        confirmation-prompt: "Агент запрашивает регламент удаления репозитория. Подтвердить?"
+        confirmation-prompt: "The agent requests the repository deletion procedure. Confirm?"
 
       - name: payment-approval
-        description: "Регламент проведения исходящих финансовых платежей"
+        description: "Procedure for outgoing financial payments"
         instruction-location: classpath:skills/payment-approval/SKILL.md
         require-confirmation: true
         elicitation-strategy: URL_REDIRECT

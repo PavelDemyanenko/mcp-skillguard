@@ -3,9 +3,9 @@ package io.github.paveldemyanenko.skillguard.policy;
 import io.github.paveldemyanenko.skillguard.core.SkillDefinition;
 
 /**
- * Валидатор по умолчанию: пропускает все скиллы.
+ * Default validator: allows every skill.
  *
- * <p>Для продакшена подключите {@code skillguard-policy-decision} или собственный бин
+ * <p>For production add {@code skillguard-policy-decision} or your own bean
  * {@link SkillPolicyValidator}.
  */
 public class NoOpSkillPolicyValidator implements SkillPolicyValidator {

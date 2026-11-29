@@ -3,9 +3,9 @@ package io.github.paveldemyanenko.skillguard.elicitation;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Санитизация по умолчанию: удаляет управляющие (Cc, кроме \n и \t) и невидимые
- * форматные (Cf: zero-width, bidi-override и т.п.) символы, обрезает пробелы по краям
- * и ограничивает длину {@code max-context-length} (защита от spoofing).
+ * Default sanitization: removes control (Cc except \n and \t) and invisible
+ * format (Cf: zero-width, bidi-override, etc.) characters, trims surrounding whitespace
+ * and limits length to {@code max-context-length} (spoofing protection).
  */
 public class DefaultOperationContextSanitizer implements OperationContextSanitizer {
 

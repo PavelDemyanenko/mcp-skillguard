@@ -1,6 +1,6 @@
-# Регламент исходящих платежей
+# Outgoing payments procedure
 
-1. Сверьте реквизиты получателя с утверждённым справочником.
-2. Проверьте лимиты и остатки по счёту.
-3. Проведите платёж только после подтверждения через защищённую страницу (URL Elicitation).
-4. Сохраните идентификатор подтверждения в журнале операций.
+1. Match the recipient details against the approved directory.
+2. Check account limits and balances.
+3. Execute the payment only after confirmation via the protected page (URL Elicitation).
+4. Store the confirmation identifier in the operations journal.

@@ -15,11 +15,11 @@ import io.modelcontextprotocol.modern.server.feature.McpSyncToolRepository;
 import io.modelcontextprotocol.modern.server.feature.ToolsPage;
 
 /**
- * Динамический репозиторий fallback-инструментов Modern.
+ * Dynamic Modern fallback tool repository.
  *
- * <p>Инструменты скиллов строятся из {@link SkillRegistry} на каждый запрос — runtime-регистрация
- * и tenant-фильтрация работают на tools/list и tools/call. Инструменты хостового приложения
- * делегируются базовому репозиторию.
+ * <p>Skill tools are built from {@link SkillRegistry} per request — runtime registration
+ * and tenant filtering work on tools/list and tools/call. Host application tools
+ * are delegated to the base repository.
  */
 public class SkillToolRepository implements McpSyncToolRepository {
 

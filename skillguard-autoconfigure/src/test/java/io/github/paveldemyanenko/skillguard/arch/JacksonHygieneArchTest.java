@@ -8,8 +8,8 @@ import com.tngtech.archunit.lang.ArchRule;
 import static com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses;
 
 /**
- * Гигиена зависимостей (AGENTS.md): Jackson 2 ({@code com.fasterxml.jackson.*}) запрещён
- * в основной ветке — только Jackson 3 ({@code tools.jackson.*}).
+ * Dependency hygiene (AGENTS.md): Jackson 2 ({@code com.fasterxml.jackson.*}) is forbidden
+ * on the main branch — Jackson 3 only ({@code tools.jackson.*}).
  */
 @AnalyzeClasses(packages = "io.github.paveldemyanenko.skillguard", importOptions = ImportOption.DoNotIncludeTests.class)
 class JacksonHygieneArchTest {

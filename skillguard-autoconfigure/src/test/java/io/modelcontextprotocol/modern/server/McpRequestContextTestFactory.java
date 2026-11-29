@@ -6,7 +6,7 @@ import io.modelcontextprotocol.common.McpTransportContext;
 import io.modelcontextprotocol.modern.McpSchema.ClientCapabilities;
 
 /**
- * Test-only фабрика {@link McpRequestContext} (конструктор package-private в SDK).
+ * Test-only factory for {@link McpRequestContext} (package-private constructor in the SDK).
  */
 public final class McpRequestContextTestFactory {
 

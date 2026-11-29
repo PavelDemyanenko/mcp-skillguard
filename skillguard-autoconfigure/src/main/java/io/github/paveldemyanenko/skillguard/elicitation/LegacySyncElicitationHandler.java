@@ -25,8 +25,8 @@ import io.modelcontextprotocol.spec.McpSchema.ElicitResult;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Legacy Sync-адаптер Elicitation: {@code McpSyncServerExchange.createElicitation}
- * с настраиваемым таймаутом и политикой on-elicitation-unsupported. Fail-closed.
+ * Legacy Sync Elicitation adapter: {@code McpSyncServerExchange.createElicitation}
+ * with configurable timeout and on-elicitation-unsupported policy. Fail-closed.
  */
 public class LegacySyncElicitationHandler implements AutoCloseable {
 

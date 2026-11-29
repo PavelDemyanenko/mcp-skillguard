@@ -26,9 +26,9 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Conditional;
 
 /**
- * Автоконфигурация Legacy Sync (MCP 2025-06-18 / 2025-11-25):
- * fallback-инструменты с Elicitation через McpSyncServerExchange, tenant-фильтрация
- * tools/list и runtime-синхронизация с notifications/tools/list_changed.
+ * Auto-configuration for Legacy Sync (MCP 2025-06-18 / 2025-11-25):
+ * fallback tools with Elicitation via McpSyncServerExchange, tenant filtering
+ * on tools/list and runtime synchronization with notifications/tools/list_changed.
  */
 @AutoConfiguration(after = SkillStarterAutoConfiguration.class)
 @ConditionalOnClass({ McpSyncServer.class, McpSyncServerCustomizer.class })

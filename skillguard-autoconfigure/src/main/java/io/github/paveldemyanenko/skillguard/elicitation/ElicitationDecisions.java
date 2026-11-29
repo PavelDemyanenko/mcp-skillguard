@@ -8,8 +8,8 @@ import io.github.paveldemyanenko.skillguard.core.SkillDefinition;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Общая логика принятия решения по ответу Elicitation (, fail-closed).
- * Используется Modern- и Legacy-обработчиками.
+ * Shared decision logic for Elicitation responses (fail-closed).
+ * Used by both Modern and Legacy handlers.
  */
 public final class ElicitationDecisions {
 
@@ -17,12 +17,12 @@ public final class ElicitationDecisions {
 	}
 
 	/**
-	 * Вычисляет исход для form-стратегий.
-	 * @param action имя Action (ACCEPT / DECLINE / CANCEL)
-	 * @param content поля ответа формы (не логируются)
-	 * @param definition модель скилла
-	 * @param expectedChallengeHash SHA-256 ожидаемого challenge-токена (CHALLENGE_TEXT_FORM)
-	 * @return исход подтверждения
+	 * Computes the outcome for form strategies.
+	 * @param action Action name (ACCEPT / DECLINE / CANCEL)
+	 * @param content form response fields (never logged)
+	 * @param definition skill model
+	 * @param expectedChallengeHash SHA-256 of the expected challenge token (CHALLENGE_TEXT_FORM)
+	 * @return confirmation outcome
 	 */
 	public static ElicitationOutcome decide(String action, @Nullable Map<String, Object> content,
 			SkillDefinition definition, @Nullable String expectedChallengeHash) {
@@ -52,7 +52,7 @@ public final class ElicitationDecisions {
 		};
 	}
 
-	/** Сравнение в постоянном времени. */
+	/** Constant-time comparison. */
 	public static boolean constantTimeEquals(String a, String b) {
 		return MessageDigest.isEqual(a.getBytes(StandardCharsets.UTF_8), b.getBytes(StandardCharsets.UTF_8));
 	}

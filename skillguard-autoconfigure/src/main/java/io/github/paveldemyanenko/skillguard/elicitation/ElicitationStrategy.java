@@ -1,16 +1,16 @@
 package io.github.paveldemyanenko.skillguard.elicitation;
 
 /**
- * Стратегия подтверждения Human-in-the-loop.
+ * Human-in-the-loop confirmation strategy.
  */
 public enum ElicitationStrategy {
 
-	/** Плоская форма с обязательным булевым полем {@code confirmed} и опциональным {@code comment}. */
+	/** Flat form with a required boolean {@code confirmed} and optional {@code comment}. */
 	BOOLEAN_FORM,
 
-	/** Плоская форма с обязательным строковым полем, точное совпадение с challenge-токеном. */
+	/** Flat form with a required string field matched exactly against the challenge token. */
 	CHALLENGE_TEXT_FORM,
 
-	/** Одноразовая ссылка на защищённую внешнюю страницу вне контекста LLM (ELICITATION_URL). */
+	/** One-time link to a protected external page outside the LLM context (ELICITATION_URL). */
 	URL_REDIRECT
 }

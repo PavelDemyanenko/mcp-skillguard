@@ -16,7 +16,7 @@ import org.springframework.boot.test.web.server.LocalServerPort;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
- * Smoke-тест demo-modern-app на чистом окружении.
+ * Smoke test of demo-modern-app on a clean context.
  */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 class DemoModernApplicationSmokeTest {
@@ -33,7 +33,7 @@ class DemoModernApplicationSmokeTest {
 		CallToolResult result = client.tool("destructive-sql-guard")
 				.arguments(Map.of("targetDatabase", "core-db")).call();
 		assertThat(result.isError()).isFalse();
-		assertThat(((TextContent) result.content().get(0)).text()).contains("Регламент деструктивных SQL");
+		assertThat(((TextContent) result.content().get(0)).text()).contains("Destructive SQL operations");
 	}
 
 	@Test
@@ -44,6 +44,6 @@ class DemoModernApplicationSmokeTest {
 				.build();
 		CallToolResult result = client.tool("repo-delete-guard").call();
 		assertThat(result.isError()).isFalse();
-		assertThat(((TextContent) result.content().get(0)).text()).contains("резервная копия");
+		assertThat(((TextContent) result.content().get(0)).text()).contains("backup");
 	}
 }

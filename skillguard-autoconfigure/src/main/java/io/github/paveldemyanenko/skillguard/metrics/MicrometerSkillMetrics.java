@@ -7,8 +7,8 @@ import io.micrometer.core.instrument.MeterRegistry;
 import io.micrometer.core.instrument.Timer;
 
 /**
- * Micrometer-реализация метрик стартера.
- * Теги ограничены низкокардинальными значениями: skill, channel, strategy, outcome, decision.
+ * Micrometer implementation of starter metrics.
+ * Tags are limited to low-cardinality values: skill, channel, strategy, outcome, decision.
  */
 public class MicrometerSkillMetrics implements SkillMetrics {
 

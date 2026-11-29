@@ -16,8 +16,8 @@ import io.modelcontextprotocol.spec.McpSchema.ElicitUrlRequest;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Общие операции Legacy-обработчиков Elicitation: построение запросов classic-схемы
- * (2025-06-18 / 2025-11-25), маппинг исходов и fail-closed ответы.
+ * Shared operations of Legacy Elicitation handlers: building classic-schema requests
+ * (2025-06-18 / 2025-11-25), outcome mapping and fail-closed responses.
  */
 public final class LegacyElicitationSupport {
 
@@ -27,7 +27,7 @@ public final class LegacyElicitationSupport {
 	private LegacyElicitationSupport() {
 	}
 
-	/** Строит classic ElicitRequest для стратегии скилла. */
+	/** Builds a classic ElicitRequest for the skill strategy. */
 	public static ElicitRequest elicitationRequest(SkillDefinition definition, @Nullable String requestId) {
 		String message = definition.effectiveConfirmationPrompt();
 		return switch (definition.elicitationStrategy()) {
@@ -39,7 +39,7 @@ public final class LegacyElicitationSupport {
 		};
 	}
 
-	/** Новый идентификатор URL-подтверждения. */
+	/** New URL confirmation identifier. */
 	public static String newRequestId() {
 		return UUID.randomUUID().toString();
 	}
@@ -74,7 +74,7 @@ public final class LegacyElicitationSupport {
 		return error(String.format(CANCELLED_TEMPLATE, outcome));
 	}
 
-	/** Исход для неподдерживающего клиента согласно политике. */
+	/** Outcome for an unsupported client according to the policy. */
 	public static ElicitationOutcome unsupportedOutcome(UnsupportedElicitationPolicy policy) {
 		return switch (policy) {
 			case FAIL -> ElicitationOutcome.UNSUPPORTED_FAIL;
@@ -83,7 +83,7 @@ public final class LegacyElicitationSupport {
 		};
 	}
 
-	/** Аргумент-строка из classic-запроса. */
+	/** String argument from a classic request. */
 	public static @Nullable String stringArgument(@Nullable Map<String, Object> arguments, String key) {
 		if (arguments == null) {
 			return null;

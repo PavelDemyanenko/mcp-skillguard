@@ -13,9 +13,9 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.context.annotation.Bean;
 
 /**
- * Автоконфигурация опционального policy-модуля: подключает
- * {@link DecisionModelSkillPolicyValidator} при наличии бина {@link DecisionModel}
- * (например, локальная Ollama). Имеет приоритет над NoOp-валидатором базового стартера.
+ * Auto-configuration of the optional policy module: registers
+ * {@link DecisionModelSkillPolicyValidator} when a {@link DecisionModel} bean is present
+ * (e.g. local Ollama). Takes precedence over the base starter's NoOp validator.
  */
 @AutoConfiguration(before = SkillStarterAutoConfiguration.class)
 @ConditionalOnClass(DecisionModel.class)

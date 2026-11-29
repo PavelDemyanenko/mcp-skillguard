@@ -11,8 +11,8 @@ import io.modelcontextprotocol.server.McpSyncServer;
 import org.springframework.beans.factory.ObjectProvider;
 
 /**
- * Синхронизирует runtime-регистрации скиллов с Legacy Sync-сервером:
- * addTool/removeTool и notifications/tools/list_changed.
+ * Synchronizes runtime skill registrations with the Legacy Sync server:
+ * addTool/removeTool and notifications/tools/list_changed.
  */
 public class LegacySyncToolSynchronizer {
 

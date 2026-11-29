@@ -12,9 +12,9 @@ import io.modelcontextprotocol.modern.McpSchema.ClientCapabilities.Elicitation.U
 import io.modelcontextprotocol.modern.McpSchema.Tool;
 
 /**
- * Определения fallback-инструментов Modern: входная схема и декларативные
- * requiredCapabilities  — платформа отклоняет неподдерживающих клиентов
- * кодом -32021 до выполнения логики.
+ * Modern fallback tool definitions: input schema and declarative
+ * requiredCapabilities — the platform rejects unsupported clients
+ * with -32021 before any logic runs.
  */
 public final class SkillToolDefinitions {
 
@@ -35,7 +35,7 @@ public final class SkillToolDefinitions {
 		return ClientCapabilities.builder().elicitation(elicitation).build();
 	}
 
-	/** Схема inputSchema как JSON-строка не требуется; Map используется платформой напрямую. */
+	/** inputSchema as a JSON string is not needed; the Map is used by the platform directly. */
 	public static Map<String, Object> inputSchema(SkillDefinition definition, int maxContextLength) {
 		return ElicitationSchemas.toolInputSchema(definition, maxContextLength);
 	}

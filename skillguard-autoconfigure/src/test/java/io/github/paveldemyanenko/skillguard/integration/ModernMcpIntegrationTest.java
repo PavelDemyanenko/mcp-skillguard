@@ -26,9 +26,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 /**
- * Интеграционный тест Modern-протокола 2026-07-28: реальный MCP-сервер на
- * случайном порту, McpClient из SDK 2.2.0, discover / tools / resources / двухшаговый MRTR
- * для всех трёх стратегий и отказ -32021 без client capabilities.
+ * Integration test for the Modern protocol 2026-07-28: a real MCP server on
+ * a random port, McpClient from SDK 2.2.0, discover / tools / resources / two-round MRTR
+ * for all three strategies and -32021 rejection without client capabilities.
  */
 @SpringBootTest(classes = ModernMcpIntegrationTest.TestApp.class,
 		webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,

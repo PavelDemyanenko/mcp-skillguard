@@ -21,30 +21,30 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.validation.annotation.Validated;
 
 /**
- * Типобезопасная конфигурация стартера {@code mcp.skill.*}.
+ * Type-safe starter configuration {@code mcp.skill.*}.
  */
 @Validated
 @ConfigurationProperties(prefix = "mcp.skill")
 public class SkillStarterProperties {
 
-	/** Активация стартера. */
+	/** Starter activation. */
 	private boolean enabled = true;
 
-	/** Режим публикации. */
+	/** Publication mode. */
 	private PublicationMode publicationMode = PublicationMode.HYBRID;
 
-	/** Политика при отсутствии поддержки Elicitation клиентом. */
+	/** Policy when the client does not support Elicitation. */
 	private UnsupportedElicitationPolicy onElicitationUnsupported = UnsupportedElicitationPolicy.FAIL;
 
-	/** Таймаут ожидания Elicitation в Legacy-режиме. */
+	/** Elicitation wait timeout in Legacy mode. */
 	private Duration elicitationTimeout = Duration.ofSeconds(60);
 
-	/** Максимальная длина operationContext после санитизации. */
+	/** Maximum operationContext length after sanitization. */
 	@Min(1)
 	@Max(500)
 	private int maxContextLength = 500;
 
-	/** Лимит размера одного файла скилла в байтах. */
+	/** Per-file skill size limit in bytes. */
 	@Min(1)
 	private long maxSkillSizeBytes = 131072;
 
@@ -118,10 +118,10 @@ public class SkillStarterProperties {
 		this.skills = skills;
 	}
 
-	/** Modern-спефичные настройки стартера (секрет и TTL — в {@code spring.ai.mcp.server.modern.*}). */
+	/** Modern-specific starter settings (secret and TTL live in {@code spring.ai.mcp.server.modern.*}). */
 	public static class Modern {
 
-		/** Предыдущие секреты requestState для ротации ключей. */
+		/** Previous requestState secrets for key rotation. */
 		private List<String> requestStatePreviousSecrets = new ArrayList<>();
 
 		public List<String> getRequestStatePreviousSecrets() {
@@ -133,13 +133,13 @@ public class SkillStarterProperties {
 		}
 	}
 
-	/** Policy-слой. */
+	/** Policy layer. */
 	public static class Policy {
 
-		/** Режим реакции на нарушения. */
+		/** Reaction mode for violations. */
 		private PolicyMode mode = PolicyMode.ENFORCE;
 
-		/** Порог уверенности DecisionModelSkillPolicyValidator. */
+		/** Confidence threshold of DecisionModelSkillPolicyValidator. */
 		@DecimalMin("0.0")
 		@DecimalMax("1.0")
 		private double minConfidence = 0.85;
@@ -161,7 +161,7 @@ public class SkillStarterProperties {
 		}
 	}
 
-	/** Декларативное описание скилла. */
+	/** Declarative skill description. */
 	public static class Skill {
 
 		@NotBlank

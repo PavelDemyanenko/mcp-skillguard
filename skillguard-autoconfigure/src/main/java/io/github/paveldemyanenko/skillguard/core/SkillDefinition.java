@@ -8,11 +8,11 @@ import io.github.paveldemyanenko.skillguard.elicitation.ElicitationStrategy;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Неизменяемая модель скилла.
+ * Immutable skill model.
  *
- * <p>Ровно одно из {@code instruction} / {@code instructionLocation} должно быть задано.
- * Видимость ограничивается {@code allowedTenants} и {@code requiredAuthorities}
- * через {@link SkillAccessAuthorizer}.
+ * <p>Exactly one of {@code instruction} / {@code instructionLocation} must be set.
+ * Visibility is restricted by {@code allowedTenants} and {@code requiredAuthorities}
+ * via {@link SkillAccessAuthorizer}.
  */
 public record SkillDefinition(String name, String description, @Nullable String instruction,
 		@Nullable String instructionLocation, List<String> references, Set<String> allowedTenants,
@@ -20,7 +20,7 @@ public record SkillDefinition(String name, String description, @Nullable String 
 		@Nullable String challengeFieldName, @Nullable String challengePrompt, @Nullable String confirmationPrompt,
 		@Nullable String confirmationUrlTemplate, boolean acceptOperationContext) {
 
-	/** Паттерн имени скилла. */
+	/** Skill name pattern. */
 	public static final Pattern NAME_PATTERN = Pattern.compile("^[a-zA-Z0-9_-]{1,64}$");
 
 	public SkillDefinition {
@@ -53,7 +53,7 @@ public record SkillDefinition(String name, String description, @Nullable String 
 		requiredAuthorities = requiredAuthorities == null ? Set.of() : Set.copyOf(requiredAuthorities);
 	}
 
-	/** Текст запроса подтверждения для данной стратегии (challenge-prompt приоритетнее). */
+	/** Confirmation prompt text for this strategy (challenge-prompt takes precedence). */
 	public String effectiveConfirmationPrompt() {
 		if (elicitationStrategy == ElicitationStrategy.CHALLENGE_TEXT_FORM && challengePrompt != null
 				&& !challengePrompt.isBlank()) {
@@ -69,7 +69,7 @@ public record SkillDefinition(String name, String description, @Nullable String 
 		return new Builder(name, description);
 	}
 
-	/** Builder для программного создания скиллов. */
+	/** Builder for programmatic skill creation. */
 	public static final class Builder {
 
 		private final String name;

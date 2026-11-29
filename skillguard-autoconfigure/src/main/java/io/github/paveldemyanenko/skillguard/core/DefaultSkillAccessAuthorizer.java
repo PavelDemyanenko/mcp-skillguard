@@ -1,12 +1,12 @@
 package io.github.paveldemyanenko.skillguard.core;
 
 /**
- * Authorizer по умолчанию: проверяет {@code allowed-tenants} и {@code required-authorities}
- * из {@link SkillDefinition}.
+ * Default authorizer: checks {@code allowed-tenants} and {@code required-authorities}
+ * from {@link SkillDefinition}.
  *
- * <p><b>Внимание:</b> пустые ограничения означают доступ для всех, включая анонимных клиентов.
- * Для продакшена переопределите бин {@link SkillAccessAuthorizer} интеграцией с RBAC/ABAC
- * (см. README, раздел Threat Model).
+ * <p><b>Warning:</b> empty restrictions mean access for everyone, including anonymous clients.
+ * For production override the {@link SkillAccessAuthorizer} bean with RBAC/ABAC integration
+ * (see README, Threat Model section).
  */
 public class DefaultSkillAccessAuthorizer implements SkillAccessAuthorizer {
 

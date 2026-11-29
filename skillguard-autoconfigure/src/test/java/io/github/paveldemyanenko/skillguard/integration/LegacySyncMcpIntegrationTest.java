@@ -18,8 +18,8 @@ import org.springframework.context.annotation.Configuration;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
- * Интеграционный тест Legacy Sync (протокол 2025-11-25, STREAMABLE):
- * elicitation через McpSyncServerExchange, таймауты и fail-closed исходы.
+ * Integration test for Legacy Sync (protocol 2025-11-25, STREAMABLE):
+ * elicitation via McpSyncServerExchange, timeouts and fail-closed outcomes.
  */
 @SpringBootTest(classes = LegacySyncMcpIntegrationTest.TestApp.class,
 		webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,

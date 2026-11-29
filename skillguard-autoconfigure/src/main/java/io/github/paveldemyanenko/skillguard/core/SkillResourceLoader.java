@@ -1,19 +1,19 @@
 package io.github.paveldemyanenko.skillguard.core;
 
 /**
- * SPI загрузки содержимого скилла.
+ * SPI for loading skill content.
  *
- * <p>Реализация по умолчанию читает inline-инструкции и ресурсы {@code classpath:} / {@code file:},
- * вычисляет SHA-256 и {@code sizeBytes}. Переопределяется бином для загрузки из БД, Git, S3
- * или Config Server.
+ * <p>The default implementation reads inline instructions and {@code classpath:} / {@code file:} resources,
+ * computes SHA-256 and {@code sizeBytes}. Override with a bean to load from DB, Git, S3
+ * or Config Server.
  */
 public interface SkillResourceLoader {
 
 	/**
-	 * Загружает содержимое скилла и рассчитывает его манифест.
-	 * @param definition модель скилла
-	 * @return загруженный скилл с манифестом
-	 * @throws SkillLoadException если файлы отсутствуют, нечитаемы или превышают лимит размера
+	 * Loads skill content and computes its manifest.
+	 * @param definition skill model
+	 * @return loaded skill with manifest
+	 * @throws SkillLoadException if files are missing, unreadable or exceed the size limit
 	 */
 	LoadedSkill load(SkillDefinition definition);
 }

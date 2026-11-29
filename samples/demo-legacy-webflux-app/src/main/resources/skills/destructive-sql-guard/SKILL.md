@@ -1,5 +1,5 @@
-# Регламент деструктивных SQL-операций
+# Destructive SQL operations procedure
 
-1. Проверьте резервную копию.
-2. Оцените масштаб операции.
-3. Выполняйте только в транзакции с подтверждением пользователя.
+1. Verify the backup.
+2. Estimate the scale of the operation.
+3. Execute only inside a transaction with user confirmation.

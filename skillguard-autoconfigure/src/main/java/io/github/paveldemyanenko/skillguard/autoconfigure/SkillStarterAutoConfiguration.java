@@ -30,10 +30,10 @@ import org.springframework.context.annotation.Configuration;
 import org.springframework.core.io.ResourceLoader;
 
 /**
- * Базовая автоконфигурация стартера: ядро реестра, SPI-дефолты и метрики.
+ * Base starter auto-configuration: registry core, SPI defaults and metrics.
  *
- * <p>Активируется при наличии Spring AI MCP Server в classpath и {@code mcp.skill.enabled=true}
- * (по умолчанию). Без {@code @ComponentScan}; все бины явные и переопределяемые.
+ * <p>Activates when a Spring AI MCP Server is on the classpath and {@code mcp.skill.enabled=true}
+ * (default). No {@code @ComponentScan}; every bean is explicit and overridable.
  */
 @AutoConfiguration
 @ConditionalOnClass({ McpServerCustomizer.class, io.modelcontextprotocol.common.McpTransportContext.class })
@@ -106,7 +106,7 @@ public class SkillStarterAutoConfiguration {
 				.build();
 	}
 
-	/** Метрики Micrometer при наличии {@link MeterRegistry}. */
+	/** Micrometer metrics when a {@link MeterRegistry} is present. */
 	@Configuration(proxyBeanMethods = false)
 	@ConditionalOnClass(MeterRegistry.class)
 	@ConditionalOnBean(MeterRegistry.class)

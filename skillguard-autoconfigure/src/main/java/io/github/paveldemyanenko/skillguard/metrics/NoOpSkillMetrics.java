@@ -3,7 +3,7 @@ package io.github.paveldemyanenko.skillguard.metrics;
 import java.time.Duration;
 
 /**
- * No-op реализация при отсутствии Micrometer в classpath.
+ * No-op implementation when Micrometer is absent from the classpath.
  */
 public class NoOpSkillMetrics implements SkillMetrics {
 

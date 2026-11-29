@@ -6,19 +6,19 @@ import io.modelcontextprotocol.modern.McpSchema.SubscriptionFilter;
 import io.modelcontextprotocol.modern.server.feature.ServerChange;
 
 /**
- * Уведомление об изменении списков для subscriptions/listen (Modern).
+ * List change notification for subscriptions/listen (Modern).
  *
- * @param method метод уведомления (notifications/tools/list_changed и т.п.)
+ * @param method notification method (notifications/tools/list_changed etc.)
  */
 public record SkillServerChange(String method) implements ServerChange {
 
-	/** Изменение списка инструментов. */
+	/** Tool list change. */
 	public static final String TOOLS_LIST_CHANGED = "notifications/tools/list_changed";
 
-	/** Изменение списка ресурсов. */
+	/** Resource list change. */
 	public static final String RESOURCES_LIST_CHANGED = "notifications/resources/list_changed";
 
-	/** Изменение списка скиллов (расширение io.modelcontextprotocol/skills). */
+	/** Skill list change (io.modelcontextprotocol/skills extension). */
 	public static final String SKILLS_LIST_CHANGED = "notifications/skills/list_changed";
 
 	@Override

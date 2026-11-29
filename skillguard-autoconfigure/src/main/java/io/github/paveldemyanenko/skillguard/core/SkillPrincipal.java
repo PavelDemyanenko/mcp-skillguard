@@ -5,11 +5,11 @@ import java.util.Set;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Аутентифицированный инициатор MCP-запроса, используемый для tenant/identity-фильтрации скиллов.
+ * Authenticated MCP request initiator used for tenant/identity filtering of skills.
  *
- * @param id идентификатор пользователя (principalId); {@code null} для анонимного запроса
- * @param tenantId идентификатор тенанта; {@code null}, если тенант не определён
- * @param authoritiesGranted authorities пользователя (например, роли Spring Security)
+ * @param id user identifier (principalId); {@code null} for anonymous requests
+ * @param tenantId tenant identifier; {@code null} when undefined
+ * @param authoritiesGranted user authorities (e.g. Spring Security roles)
  */
 public record SkillPrincipal(@Nullable String id, @Nullable String tenantId, Set<String> authorities) {
 
@@ -17,7 +17,7 @@ public record SkillPrincipal(@Nullable String id, @Nullable String tenantId, Set
 		authorities = authorities == null ? Set.of() : Set.copyOf(authorities);
 	}
 
-	/** Анонимный (неаутентифицированный) инициатор. */
+	/** Anonymous (unauthenticated) initiator. */
 	public static SkillPrincipal anonymous() {
 		return new SkillPrincipal(null, null, Set.of());
 	}

@@ -14,12 +14,12 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 /**
- * Потокобезопасный реестр скиллов.
+ * Thread-safe skill registry.
  *
- * <p>Единый источник для гибридной публикации: нативное расширение
- * {@code io.modelcontextprotocol/skills} и fallback MCP-инструменты читают из одного реестра.
- * Видимость фильтруется {@link SkillAccessAuthorizer} во всех точках чтения; отказ не раскрывает
- * факт существования скилла. Регистрация проходит policy-валидацию.
+ * <p>Single source for hybrid publication: the native extension
+ * {@code io.modelcontextprotocol/skills} and fallback MCP tools read from the same registry.
+ * Visibility is filtered by {@link SkillAccessAuthorizer} at every read point; denials never reveal
+ * whether a skill exists. Registration goes through policy validation.
  */
 public class SkillRegistry {
 
@@ -46,11 +46,11 @@ public class SkillRegistry {
 	}
 
 	/**
-	 * Регистрирует скилл: загрузка содержимого, расчёт манифеста, policy-валидация.
-	 * @param definition модель скилла
-	 * @throws IllegalArgumentException если имя занято или модель невалидна
-	 * @throws SkillLoadException если файлы нечитаемы
-	 * @throws SkillPolicyViolationException если policy-проверка провалена в режиме ENFORCE
+	 * Registers a skill: content loading, manifest computation, policy validation.
+	 * @param definition skill model
+	 * @throws IllegalArgumentException if the name is taken or the model is invalid
+	 * @throws SkillLoadException if files are unreadable
+	 * @throws SkillPolicyViolationException if the policy check fails in ENFORCE mode
 	 */
 	public void register(SkillDefinition definition) {
 		if (this.skills.containsKey(definition.name())) {
@@ -72,9 +72,9 @@ public class SkillRegistry {
 	}
 
 	/**
-	 * Удаляет скилл из реестра.
-	 * @param name имя скилла
-	 * @return {@code true}, если скилл был зарегистрирован
+	 * Removes a skill from the registry.
+	 * @param name skill name
+	 * @return {@code true} if the skill was registered
 	 */
 	public boolean unregister(String name) {
 		boolean removed = this.skills.remove(name) != null;
@@ -86,9 +86,9 @@ public class SkillRegistry {
 	}
 
 	/**
-	 * Скиллы, видимые инициатору (для skills/list и tools/list).
-	 * @param principal инициатор запроса
-	 * @return отфильтрованный список моделей
+	 * Skills visible to the initiator (for skills/list and tools/list).
+	 * @param principal request initiator
+	 * @return filtered list of models
 	 */
 	public List<SkillDefinition> findVisibleFor(SkillPrincipal principal) {
 		return this.skills.values().stream().map(LoadedSkill::definition)
@@ -96,11 +96,11 @@ public class SkillRegistry {
 	}
 
 	/**
-	 * Загруженный скилл, видимый инициатору (для skills/get, resources/read, tools/call).
-	 * Пустой результат и для несуществующего, и для недоступного скилла.
-	 * @param name имя скилла
-	 * @param principal инициатор запроса
-	 * @return загруженный скилл, если видим
+	 * Loaded skill visible to the initiator (for skills/get, resources/read, tools/call).
+	 * Empty for both nonexistent and inaccessible skills.
+	 * @param name skill name
+	 * @param principal request initiator
+	 * @return the loaded skill if visible
 	 */
 	public Optional<LoadedSkill> getVisible(String name, SkillPrincipal principal) {
 		LoadedSkill loaded = this.skills.get(name);
@@ -111,20 +111,20 @@ public class SkillRegistry {
 	}
 
 	/**
-	 * Все зарегистрированные скиллы без фильтрации.
+	 * All registered skills without filtering.
 	 *
-	 * <p><b>Только для административных задач</b> (диагностика, экспорт манифестов);
-	 * не использовать в точках чтения MCP — там обязателен {@link #findVisibleFor}.
-	 * @return список всех моделей
+	 * <p><b>Administrative use only</b> (diagnostics, manifest export);
+	 * do not use at MCP read points — {@link #findVisibleFor} is mandatory there.
+	 * @return list of all models
 	 */
 	public List<SkillDefinition> findAll() {
 		return this.skills.values().stream().map(LoadedSkill::definition).toList();
 	}
 
 	/**
-	 * Подписывается на изменения списка скиллов (для notifications/tools/list_changed
-	 * и subscriptions/listen).
-	 * @param listener колбэк изменения
+	 * Subscribes to skill list changes (for notifications/tools/list_changed
+	 * and subscriptions/listen).
+	 * @param listener change callback
 	 */
 	public void addChangeListener(Runnable listener) {
 		this.changeListeners.add(listener);

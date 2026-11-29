@@ -30,16 +30,16 @@ import io.modelcontextprotocol.modern.server.RequestStateCodec;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Stateless MRTR-обработчик Elicitation для Modern-протокола MCP 2026-07-28.
+ * Stateless MRTR Elicitation handler for the Modern MCP protocol 2026-07-28.
  *
- * <p>Первый вызов возвращает {@link InputRequiredResult} с запечатанным requestState;
- * повторный вызов с {@code inputResponses} и {@code requestState} проверяет подпись, срок жизни
- * и привязку к skillName / operationContext / challenge / principalId  и завершает операцию.
- * Любой сбой — fail-closed: инструкция не возвращается.
+ * <p>The first call returns {@link InputRequiredResult} with a sealed requestState;
+ * the repeated call with {@code inputResponses} and {@code requestState} verifies the signature, lifetime
+ * and binding to skillName / operationContext / challenge / principalId, then completes the operation.
+ * Any failure is fail-closed: the instruction is not returned.
  */
 public class ModernMrtrElicitationHandler {
 
-	/** Ключ inputRequests/inputResponses для подтверждения. */
+	/** inputRequests/inputResponses key for the confirmation. */
 	public static final String CONFIRMATION_KEY = "confirmation";
 
 	private static final String CANCELLED_TEMPLATE = "Operation cancelled by confirmation policy (outcome=%s). "
@@ -74,7 +74,7 @@ public class ModernMrtrElicitationHandler {
 		this.urlVerifier = urlVerifier;
 	}
 
-	/** Обрабатывает вызов fallback-инструмента (оба раунда MRTR). */
+	/** Handles a fallback tool call (both MRTR rounds). */
 	public CallToolOutcome handle(McpRequestContext ctx, CallToolRequest request) {
 		long startNanos = System.nanoTime();
 		SkillPrincipal principal = this.principalResolver.resolve(ctx.transportContext());

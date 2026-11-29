@@ -22,9 +22,9 @@ import reactor.core.publisher.Mono;
 import reactor.core.scheduler.Schedulers;
 
 /**
- * Legacy Async-адаптер Elicitation: {@code McpAsyncServerExchange.createElicitation}
- * с таймаутом и политикой on-elicitation-unsupported. Неблокирующий (NFR WebFlux/BlockHound):
- * вызов внешнего URL-верификатора выполняется на boundedElastic.
+ * Legacy Async Elicitation adapter: {@code McpAsyncServerExchange.createElicitation}
+ * with timeout and on-elicitation-unsupported policy. Non-blocking (WebFlux/BlockHound NFR):
+ * the external URL verifier call runs on boundedElastic.
  */
 public class LegacyAsyncElicitationHandler {
 

@@ -11,12 +11,12 @@ import io.github.paveldemyanenko.skillguard.core.SkillRegistry;
 import io.modelcontextprotocol.modern.McpSchema.Resource;
 
 /**
- * Общий доступ к файлам скиллов как MCP-ресурсам с URI {@code skill://<name>/<path>}.
- * Видимость фильтруется реестром; отказ не раскрывает существование скилла.
+ * Shared access to skill files as MCP resources with URI {@code skill://<name>/<path>}.
+ * Visibility is filtered by the registry; denials never reveal skill existence.
  */
 public class SkillResourceAccess {
 
-	/** URI-схема ресурсов скиллов. */
+	/** URI scheme of skill resources. */
 	public static final String URI_SCHEME = "skill://";
 
 	private static final String MIME_TYPE = "text/markdown";
@@ -27,7 +27,7 @@ public class SkillResourceAccess {
 		this.registry = registry;
 	}
 
-	/** Ресурсы всех видимых скиллов для resources/list. */
+	/** Resources of all visible skills for resources/list. */
 	public List<Resource> visibleResources(SkillPrincipal principal) {
 		List<Resource> resources = new ArrayList<>();
 		for (var definition : this.registry.findVisibleFor(principal)) {
@@ -41,7 +41,7 @@ public class SkillResourceAccess {
 		return resources;
 	}
 
-	/** Содержимое файла скилла, если он видим; иначе пусто. */
+	/** Skill file content if visible; empty otherwise. */
 	public Optional<String> read(String uri, SkillPrincipal principal) {
 		if (!uri.startsWith(URI_SCHEME)) {
 			return Optional.empty();
@@ -56,7 +56,7 @@ public class SkillResourceAccess {
 		return this.registry.getVisible(name, principal).map(skill -> content(skill, path));
 	}
 
-	/** {@code true}, если URI относится к пространству скиллов. */
+	/** {@code true} if the URI belongs to the skill namespace. */
 	public static boolean isSkillUri(String uri) {
 		return uri.startsWith(URI_SCHEME);
 	}
@@ -73,7 +73,7 @@ public class SkillResourceAccess {
 		return reference;
 	}
 
-	/** MIME-тип ресурсов скиллов. */
+	/** MIME type of skill resources. */
 	public static String mimeType() {
 		return MIME_TYPE;
 	}

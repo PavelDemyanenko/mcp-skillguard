@@ -8,23 +8,23 @@ import java.util.Set;
 import io.modelcontextprotocol.common.McpTransportContext;
 
 /**
- * Resolver по умолчанию: читает из transport-контекста ключи {@code principal}
- * ({@link Principal}), {@code tenantId} ({@link String}) и {@code authorities}
- * ({@link Collection} строк).
+ * Default resolver: reads the {@code principal} key ({@link Principal}),
+ * {@code tenantId} ({@link String}) and {@code authorities}
+ * ({@link Collection} of strings) from the transport context.
  *
- * <p>Хостовое приложение должно положить эти значения в контекст через
- * {@code McpTransportContextExtractor} либо переопределить бин {@link SkillPrincipalResolver}.
- * При отсутствии данных возвращается анонимный инициатор.
+ * <p>The host application must put these values into the context via
+ * {@code McpTransportContextExtractor} or override the {@link SkillPrincipalResolver} bean.
+ * Returns an anonymous initiator when data is absent.
  */
 public class DefaultSkillPrincipalResolver implements SkillPrincipalResolver {
 
-	/** Ключ контекста для {@link Principal}. */
+	/** Context key for {@link Principal}. */
 	public static final String PRINCIPAL_KEY = "principal";
 
-	/** Ключ контекста для идентификатора тенанта. */
+	/** Context key for the tenant identifier. */
 	public static final String TENANT_ID_KEY = "tenantId";
 
-	/** Ключ контекста для коллекции authorities. */
+	/** Context key for the authorities collection. */
 	public static final String AUTHORITIES_KEY = "authorities";
 
 	@Override

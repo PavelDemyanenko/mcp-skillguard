@@ -21,22 +21,22 @@ import io.modelcontextprotocol.modern.server.McpRequestContext;
 import reactor.core.publisher.Mono;
 
 /**
- * Нативное расширение {@code io.modelcontextprotocol/skills} (SEP-2640 / SEP-3392).
+ * Native {@code io.modelcontextprotocol/skills} extension (SEP-2640 / SEP-3392).
  *
- * <p>Реализует {@code skills/list} и {@code skills/get} как {@link McpFeature}; поддержка
- * расширения объявляется в {@code server/discover}. Протокольный слой изолирован здесь —
- * бизнес-модель остаётся в {@link SkillRegistry} (митигация риска beta-статуса расширения).
- * Все чтения фильтруются по principal/tenant.
+ * <p>Implements {@code skills/list} and {@code skills/get} as an {@link McpFeature}; support
+ * for the extension is declared in {@code server/discover}. The protocol layer is isolated here —
+ * the business model stays in {@link SkillRegistry} (mitigates the extension's beta-status risk).
+ * All reads are filtered by principal/tenant.
  */
 public class NativeSkillsFeature implements McpFeature {
 
-	/** Идентификатор расширения. */
+	/** Extension identifier. */
 	public static final String EXTENSION_ID = "io.modelcontextprotocol/skills";
 
-	/** Метод списка скиллов. */
+	/** Skill list method. */
 	public static final String METHOD_LIST = "skills/list";
 
-	/** Метод получения скилла. */
+	/** Skill get method. */
 	public static final String METHOD_GET = "skills/get";
 
 	private final SkillRegistry registry;
@@ -89,7 +89,7 @@ public class NativeSkillsFeature implements McpFeature {
 		return requested;
 	}
 
-	/** Каталог скиллов (skills/list). */
+	/** Skill catalog (skills/list). */
 	public record SkillsListResult(List<SkillSummary> skills) implements Result {
 
 		@Override
@@ -103,11 +103,11 @@ public class NativeSkillsFeature implements McpFeature {
 		}
 	}
 
-	/** Краткая запись каталога. */
+	/** Short catalog entry. */
 	public record SkillSummary(String name, String description) {
 	}
 
-	/** Полный скилл с инструкцией и SHA-256 манифестом (skills/get). */
+	/** Full skill with instruction and SHA-256 manifest (skills/get). */
 	public record SkillGetResult(String name, String description, String instruction,
 			List<SkillManifest.SkillFile> files, boolean requireConfirmation,
 			String elicitationStrategy) implements Result {
@@ -123,7 +123,7 @@ public class NativeSkillsFeature implements McpFeature {
 		}
 	}
 
-	/** Параметры skills/get. */
+	/** skills/get parameters. */
 	public record SkillsGetParams(String name) {
 	}
 }

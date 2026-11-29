@@ -3,15 +3,15 @@ package io.github.paveldemyanenko.skillguard.elicitation;
 import org.jspecify.annotations.Nullable;
 
 /**
- * SPI санитизации {@code operationContext} (Безопасность).
+ * SPI for {@code operationContext} sanitization (security).
  */
 @FunctionalInterface
 public interface OperationContextSanitizer {
 
 	/**
-	 * Очищает контекст операции от управляющих и невидимых Unicode-символов и ограничивает длину.
-	 * @param raw исходное значение (возможно {@code null})
-	 * @return санитизированное значение, никогда {@code null}
+	 * Cleans the operation context of control and invisible Unicode characters and limits length.
+	 * @param raw raw value (possibly {@code null})
+	 * @return sanitized value, never {@code null}
 	 */
 	String sanitize(@Nullable String raw);
 }

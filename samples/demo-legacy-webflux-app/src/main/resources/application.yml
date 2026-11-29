@@ -17,19 +17,19 @@ mcp:
     elicitation-timeout: 60s
     skills:
       - name: destructive-sql-guard
-        description: "Методология безопасного выполнения деструктивных SQL-операций"
+        description: "Methodology for safe execution of destructive SQL operations"
         instruction-location: classpath:skills/destructive-sql-guard/SKILL.md
         require-confirmation: true
         elicitation-strategy: BOOLEAN_FORM
-        confirmation-prompt: "Агент запрашивает регламент деструктивного SQL. Подтвердить?"
+        confirmation-prompt: "The agent requests the destructive SQL procedure. Confirm?"
 
       - name: repo-delete-guard
-        description: "Регламент необратимого удаления git-репозитория"
+        description: "Procedure for irreversible git repository deletion"
         instruction: |
-          1. Запросите точное имя репозитория.
-          2. Проверьте резервную копию.
-          3. Удаляйте только после подтверждения.
+          1. Ask for the exact repository name.
+          2. Verify the backup.
+          3. Delete only after confirmation.
         require-confirmation: true
         elicitation-strategy: CHALLENGE_TEXT_FORM
         challenge-field-name: targetRepo
-        challenge-prompt: "Введите точное имя удаляемого репозитория:"
+        challenge-prompt: "Type the exact name of the repository being deleted:"

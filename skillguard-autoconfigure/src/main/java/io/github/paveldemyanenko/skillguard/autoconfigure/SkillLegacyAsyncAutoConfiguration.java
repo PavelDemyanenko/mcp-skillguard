@@ -27,8 +27,8 @@ import org.springframework.context.annotation.Conditional;
 import reactor.core.publisher.Mono;
 
 /**
- * Автоконфигурация Legacy Async WebFlux (MCP 2025-06-18 / 2025-11-25):
- * fallback-инструменты с Elicitation через McpAsyncServerExchange, без блокировок event loop.
+ * Auto-configuration for Legacy Async WebFlux (MCP 2025-06-18 / 2025-11-25):
+ * fallback tools with Elicitation via McpAsyncServerExchange, no event-loop blocking.
  */
 @AutoConfiguration(after = SkillStarterAutoConfiguration.class)
 @ConditionalOnClass({ McpAsyncServer.class, McpAsyncServerCustomizer.class })

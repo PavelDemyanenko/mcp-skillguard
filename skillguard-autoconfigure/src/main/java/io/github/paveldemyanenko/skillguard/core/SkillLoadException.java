@@ -1,7 +1,7 @@
 package io.github.paveldemyanenko.skillguard.core;
 
 /**
- * Ошибка загрузки скилла (fail-fast при старте).
+ * Skill loading error (fail-fast at startup).
  */
 public class SkillLoadException extends RuntimeException {
 

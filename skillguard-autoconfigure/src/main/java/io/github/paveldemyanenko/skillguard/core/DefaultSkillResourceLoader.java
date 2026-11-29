@@ -15,8 +15,8 @@ import org.springframework.core.io.Resource;
 import org.springframework.core.io.ResourceLoader;
 
 /**
- * Загрузчик скиллов по умолчанию: inline-инструкции и ресурсы {@code classpath:} / {@code file:}.
- * SHA-256 и sizeBytes рассчитываются один раз при загрузке (NFR производительности).
+ * Default skill loader: inline instructions and {@code classpath:} / {@code file:} resources.
+ * SHA-256 and sizeBytes are computed once at load time (performance NFR).
  */
 public class DefaultSkillResourceLoader implements SkillResourceLoader {
 

@@ -5,7 +5,7 @@ import org.springframework.context.annotation.ConditionContext;
 import org.springframework.core.type.AnnotatedTypeMetadata;
 
 /**
- * Условие нативной публикации: HYBRID (по умолчанию) или NATIVE_ONLY.
+ * Condition for native publication: HYBRID (default) or NATIVE_ONLY.
  */
 public class NativePublicationCondition implements Condition {
 

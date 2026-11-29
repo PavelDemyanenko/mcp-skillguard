@@ -1,13 +1,13 @@
 package io.github.paveldemyanenko.skillguard.core;
 
 /**
- * Канал публикации скилла.
+ * Skill publication channel.
  */
 public enum PublicationChannel {
 
-	/** Нативное расширение io.modelcontextprotocol/skills. */
+	/** Native io.modelcontextprotocol/skills extension. */
 	NATIVE_SKILLS,
 
-	/** Fallback MCP-инструмент с Elicitation. */
+	/** Fallback MCP tool with Elicitation. */
 	TOOL_FALLBACK
 }

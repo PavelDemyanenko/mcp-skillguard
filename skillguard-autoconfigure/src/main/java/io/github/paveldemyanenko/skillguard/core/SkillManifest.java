@@ -3,12 +3,12 @@ package io.github.paveldemyanenko.skillguard.core;
 import java.util.List;
 
 /**
- * SHA-256 манифест файлов скилла для нативной публикации {@code io.modelcontextprotocol/skills}
- *. Контрольные суммы защищают клиента от скрытой модификации одобренного скилла,
- * но не являются независимой подписью доверия (см. модель угроз в README).
+ * SHA-256 manifest of skill files for native publication {@code io.modelcontextprotocol/skills}
+ *. Checksums protect the client against silent modification of an approved skill,
+ * but are not an independent trust signature (see the threat model in README).
  *
- * @param skillName имя скилла
- * @param files файлы скилла (SKILL.md и references) с хэшами и размерами
+ * @param skillName skill name
+ * @param files skill files (SKILL.md and references) with hashes and sizes
  */
 public record SkillManifest(String skillName, List<SkillFile> files) {
 
@@ -17,11 +17,11 @@ public record SkillManifest(String skillName, List<SkillFile> files) {
 	}
 
 	/**
-	 * Файл скилла с контрольной суммой и размером.
+	 * Skill file with checksum and size.
 	 *
-	 * @param path логический путь файла (например, {@code SKILL.md} или {@code references/checklist.md})
-	 * @param sha256 hex-код SHA-256 содержимого (UTF-8)
-	 * @param sizeBytes размер содержимого в байтах (UTF-8)
+	 * @param path logical file path (e.g. {@code SKILL.md} or {@code references/checklist.md})
+	 * @param sha256 hex SHA-256 of the content (UTF-8)
+	 * @param sizeBytes content size in bytes (UTF-8)
 	 */
 	public record SkillFile(String path, String sha256, long sizeBytes) {
 	}

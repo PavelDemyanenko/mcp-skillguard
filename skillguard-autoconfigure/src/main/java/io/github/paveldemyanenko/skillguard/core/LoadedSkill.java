@@ -3,13 +3,13 @@ package io.github.paveldemyanenko.skillguard.core;
 import java.util.Map;
 
 /**
- * Скилл с загруженным содержимым и рассчитанным манифестом.
- * Содержимое кешируется в памяти и пересчитывается только при обновлении (NFR производительности).
+ * Skill with loaded content and computed manifest.
+ * Content is cached in memory and recomputed only on update (performance NFR).
  *
- * @param definition модель скилла
- * @param manifest SHA-256 манифест файлов
- * @param instructionText текст инструкции (SKILL.md / inline)
- * @param referenceTexts содержимое references по логическим путям
+ * @param definition skill model
+ * @param manifest SHA-256 file manifest
+ * @param instructionText instruction text (SKILL.md / inline)
+ * @param referenceTexts reference content by logical path
  */
 public record LoadedSkill(SkillDefinition definition, SkillManifest manifest, String instructionText,
 		Map<String, String> referenceTexts) {

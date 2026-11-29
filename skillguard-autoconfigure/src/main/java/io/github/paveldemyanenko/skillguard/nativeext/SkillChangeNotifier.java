@@ -4,7 +4,7 @@ import io.github.paveldemyanenko.skillguard.core.SkillRegistry;
 import io.modelcontextprotocol.modern.server.feature.McpChangeFeed;
 
 /**
- * Транслирует изменения {@link SkillRegistry} в уведомления подписчикам
+ * Translates {@link SkillRegistry} changes into subscriber notifications
  * subscriptions/listen (Modern).
  */
 public class SkillChangeNotifier {

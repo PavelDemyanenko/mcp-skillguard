@@ -58,9 +58,9 @@ import org.springframework.context.annotation.Conditional;
 import org.springframework.context.annotation.Configuration;
 
 /**
- * Автоконфигурация Modern-протокола MCP 2026-07-28: stateless MRTR Elicitation,
- * нативное расширение io.modelcontextprotocol/skills, криптозащита requestState с ротацией
- * ключей и fail-fast валидацией секрета.
+ * Auto-configuration for the Modern MCP protocol 2026-07-28: stateless MRTR Elicitation,
+ * the native io.modelcontextprotocol/skills extension, requestState protection with key
+ * rotation and fail-fast secret validation.
  */
 @AutoConfiguration(after = SkillStarterAutoConfiguration.class, before = McpServerModernAutoConfiguration.class)
 @ConditionalOnClass({ McpServer.class, McpServerCustomizer.class, McpServerModernProperties.class })
@@ -77,9 +77,9 @@ public class SkillModernMcpAutoConfiguration {
 	}
 
 	/**
-	 * Кодек requestState с ротацией ключей и привязкой к principal.
-	 * Fail-fast: секрет обязателен и не короче 32 байт  — платформа при отсутствии
-	 * секрета генерирует случайный per-process ключ, что недопустимо в кластере.
+	 * requestState codec with key rotation and principal binding.
+	 * Fail-fast: the secret is mandatory and at least 32 bytes — without it the platform
+	 * generates a random per-process key, which is unacceptable in a cluster.
 	 */
 	@Bean
 	@ConditionalOnMissingBean(RequestStateCodec.class)
@@ -137,7 +137,7 @@ public class SkillModernMcpAutoConfiguration {
 		return new NativeSkillsServerCustomizer(feature);
 	}
 
-	/** Оповещение подписчиков об изменении списков (subscriptions/listen). */
+	/** Notify subscribers about list changes (subscriptions/listen). */
 	@Bean
 	public SkillChangeNotifier skillChangeNotifier(SkillRegistry registry, McpChangeFeed changeFeed) {
 		return new SkillChangeNotifier(registry, changeFeed);
@@ -160,7 +160,7 @@ public class SkillModernMcpAutoConfiguration {
 		return key;
 	}
 
-	/** Sync-репозитории (spring.ai.mcp.server.type=SYNC, по умолчанию). */
+	/** Sync repositories (spring.ai.mcp.server.type=SYNC, default). */
 	@Configuration(proxyBeanMethods = false)
 	@ConditionalOnProperty(prefix = "spring.ai.mcp.server", name = "type", havingValue = "SYNC",
 			matchIfMissing = true)
@@ -197,7 +197,7 @@ public class SkillModernMcpAutoConfiguration {
 		}
 	}
 
-	/** Async-репозитории (spring.ai.mcp.server.type=ASYNC). */
+	/** Async repositories (spring.ai.mcp.server.type=ASYNC). */
 	@Configuration(proxyBeanMethods = false)
 	@ConditionalOnProperty(prefix = "spring.ai.mcp.server", name = "type", havingValue = "ASYNC")
 	@Conditional(ToolFallbackCondition.class)

@@ -1,20 +1,20 @@
 package io.github.paveldemyanenko.skillguard.elicitation;
 
 /**
- * Типизированные исходы Elicitation для аудита и метрик.
+ * Typed Elicitation outcomes for audit and metrics.
  */
 public enum ElicitationOutcome {
 
-	/** Подтверждение получено, инструкция выдана. */
+	/** Confirmation received, instruction returned. */
 	ACCEPTED,
 
-	/** Action.ACCEPT, но {@code confirmed=false}. */
+	/** Action.ACCEPT but {@code confirmed=false}. */
 	CONFIRMED_FALSE,
 
-	/** Challenge-текст не совпал с ожидаемым значением. */
+	/** Challenge text did not match the expected value. */
 	CHALLENGE_MISMATCH,
 
-	/** Пользователь, завершивший URL-подтверждение, не совпадает с инициатором запроса. */
+	/** The user who completed the URL confirmation does not match the request initiator. */
 	URL_USER_MISMATCH,
 
 	/** Action.DECLINE. */
@@ -23,25 +23,25 @@ public enum ElicitationOutcome {
 	/** Action.CANCEL. */
 	CANCELLED,
 
-	/** Истёк срок жизни requestState / таймаут Legacy-ожидания. */
+	/** requestState lifetime expired / Legacy wait timeout. */
 	STATE_EXPIRED,
 
-	/** Подпись requestState невалидна или нарушена привязка к контексту. */
+	/** requestState signature invalid or context binding broken. */
 	STATE_INVALID,
 
-	/** Таймаут ожидания ответа пользователя (Legacy). */
+	/** User response wait timeout (Legacy). */
 	TIMEOUT,
 
-	/** Клиент не поддерживает Elicitation, политика FAIL. */
+	/** Client does not support Elicitation, FAIL policy. */
 	UNSUPPORTED_FAIL,
 
-	/** Клиент не поддерживает Elicitation, политика SKIP. */
+	/** Client does not support Elicitation, SKIP policy. */
 	UNSUPPORTED_SKIP,
 
-	/** Клиент не поддерживает Elicitation, политика WARN. */
+	/** Client does not support Elicitation, WARN policy. */
 	UNSUPPORTED_WARN;
 
-	/** {@code true}, если исход означает выдачу инструкции. */
+	/** {@code true} if the outcome means the instruction was returned. */
 	public boolean isAccepted() {
 		return this == ACCEPTED;
 	}

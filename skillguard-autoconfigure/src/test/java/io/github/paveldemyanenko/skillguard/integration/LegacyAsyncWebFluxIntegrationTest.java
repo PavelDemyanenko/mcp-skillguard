@@ -22,8 +22,8 @@ import reactor.test.StepVerifier;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
- * Интеграционный тест Legacy Async WebFlux (2025-11-25) с BlockHound:
- * отсутствие блокировок event loop при elicitation-потоке.
+ * Integration test for Legacy Async WebFlux (2025-11-25) with BlockHound:
+ * no event-loop blocking in the elicitation flow.
  */
 @SpringBootTest(classes = LegacyAsyncWebFluxIntegrationTest.TestApp.class,
 		webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
@@ -45,14 +45,14 @@ class LegacyAsyncWebFluxIntegrationTest {
 	static void installBlockHound() {
 		try {
 			BlockHound.install(builder -> builder
-					// UUID/SecureRandom (чтение /dev/urandom) — известный блокирующий примитив JDK,
-					// используемый SDK-транспортом для session/stream-id при initialize.
-					// Код стартера в async-режиме выполняется на boundedElastic (см. AsyncSkillToolRepository),
-					// поэтому whitelist не скрывает блокировки в коде стартера.
+					// UUID/SecureRandom (reading /dev/urandom) is a known blocking JDK primitive,
+					// used by the SDK transport for session/stream ids at initialize.
+					// The starter's own async code runs on boundedElastic (see AsyncSkillToolRepository),
+					// so this whitelist does not hide blocking in the starter's code.
 					.allowBlockingCallsInside("java.util.UUID", "randomUUID"));
 		}
 		catch (IllegalStateException ex) {
-			// BlockHound 1.0.19 не инструментует JDK 22+; CI прогоняет проверку блокировок на Java 21
+			// BlockHound 1.0.19 cannot instrument JDK 22+; CI runs the blocking check on Java 21
 			System.err.println("BlockHound instrumentation unavailable on this JDK: " + ex.getMessage());
 		}
 	}

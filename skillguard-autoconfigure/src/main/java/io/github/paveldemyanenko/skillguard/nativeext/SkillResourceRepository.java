@@ -17,9 +17,9 @@ import io.modelcontextprotocol.modern.server.feature.ResourceTemplatesPage;
 import io.modelcontextprotocol.modern.server.feature.ResourcesPage;
 
 /**
- * Динамический репозиторий ресурсов Modern: файлы скиллов ({@code skill://<name>/<path>})
- * плюс ресурсы хостового приложения. Tenant-фильтрация на resources/list и
- * resources/read ; отказ не раскрывает существование скилла.
+ * Dynamic Modern resource repository: skill files ({@code skill://<name>/<path>})
+ * plus host application resources. Tenant filtering on resources/list and
+ * resources/read; denials never reveal skill existence.
  */
 public class SkillResourceRepository implements McpSyncResourceRepository {
 

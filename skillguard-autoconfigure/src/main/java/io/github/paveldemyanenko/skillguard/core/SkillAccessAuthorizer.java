@@ -1,19 +1,19 @@
 package io.github.paveldemyanenko.skillguard.core;
 
 /**
- * SPI tenant/identity-фильтрации скиллов.
+ * SPI for tenant/identity filtering of skills.
  *
- * <p>Вызывается во всех точках чтения: {@code skills/list}, {@code skills/get},
- * {@code resources/read}, {@code tools/list}, {@code tools/call}. Отказ не должен раскрывать
- * факт существования скилла. Переопределяется бином для интеграции с корпоративным RBAC/ABAC.
+ * <p>Invoked at every read point: {@code skills/list}, {@code skills/get},
+ * {@code resources/read}, {@code tools/list}, {@code tools/call}. Denials must not reveal
+ * whether a skill exists. Override with a bean for corporate RBAC/ABAC integration.
  */
 public interface SkillAccessAuthorizer {
 
 	/**
-	 * Проверяет видимость скилла для инициатора запроса.
-	 * @param definition модель скилла
-	 * @param principal аутентифицированный инициатор (возможно анонимный)
-	 * @return {@code true}, если скилл видим и доступен
+	 * Checks skill visibility for the request initiator.
+	 * @param definition skill model
+	 * @param principal authenticated initiator (possibly anonymous)
+	 * @return {@code true} if the skill is visible and accessible
 	 */
 	boolean isVisible(SkillDefinition definition, SkillPrincipal principal);
 }

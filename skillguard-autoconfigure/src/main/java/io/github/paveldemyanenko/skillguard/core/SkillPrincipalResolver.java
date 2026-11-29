@@ -3,19 +3,19 @@ package io.github.paveldemyanenko.skillguard.core;
 import io.modelcontextprotocol.common.McpTransportContext;
 
 /**
- * SPI извлечения {@link SkillPrincipal} из transport-контекста MCP-запроса.
+ * SPI for extracting {@link SkillPrincipal} from the MCP request transport context.
  *
- * <p>Хостовое приложение может определить бин {@code McpTransportContextExtractor}, кладущий
- * аутентификационные данные в контекст, либо переопределить этот resolver напрямую
- * (интеграция со Spring Security / корпоративной SSO).
+ * <p>The host application may define a {@code McpTransportContextExtractor} bean putting
+ * authentication data into the context, or override this resolver directly
+ * (Spring Security / corporate SSO integration).
  */
 @FunctionalInterface
 public interface SkillPrincipalResolver {
 
 	/**
-	 * Извлекает инициатора запроса из transport-контекста.
-	 * @param transportContext контекст MCP-транспорта
-	 * @return инициатор; {@link SkillPrincipal#anonymous()}, если аутентификация отсутствует
+	 * Extracts the request initiator from the transport context.
+	 * @param transportContext MCP transport context
+	 * @return initiator; {@link SkillPrincipal#anonymous()} when unauthenticated
 	 */
 	SkillPrincipal resolve(McpTransportContext transportContext);
 }

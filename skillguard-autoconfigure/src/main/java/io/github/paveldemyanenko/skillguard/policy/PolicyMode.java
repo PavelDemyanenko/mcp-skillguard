@@ -1,16 +1,16 @@
 package io.github.paveldemyanenko.skillguard.policy;
 
 /**
- * Режим policy-валидации скиллов.
+ * Skill policy validation mode.
  */
 public enum PolicyMode {
 
-	/** Валидация отключена. */
+	/** Validation disabled. */
 	OFF,
 
-	/** Нарушения помечаются предупреждением, скилл публикуется. */
+	/** Violations are flagged with a warning; the skill is published. */
 	AUDIT_ONLY,
 
-	/** Нарушения блокируют публикацию (fail-closed). */
+	/** Violations block publication (fail-closed). */
 	ENFORCE
 }

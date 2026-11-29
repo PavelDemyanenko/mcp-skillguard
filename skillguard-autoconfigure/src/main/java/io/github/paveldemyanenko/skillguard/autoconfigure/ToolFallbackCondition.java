@@ -5,7 +5,7 @@ import org.springframework.context.annotation.ConditionContext;
 import org.springframework.core.type.AnnotatedTypeMetadata;
 
 /**
- * Условие fallback-публикации: HYBRID (по умолчанию) или TOOL_FALLBACK_ONLY.
+ * Condition for fallback publication: HYBRID (default) or TOOL_FALLBACK_ONLY.
  */
 public class ToolFallbackCondition implements Condition {
 

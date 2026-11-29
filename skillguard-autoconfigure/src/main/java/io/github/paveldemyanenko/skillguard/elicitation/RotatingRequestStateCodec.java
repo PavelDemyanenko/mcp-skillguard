@@ -7,8 +7,8 @@ import io.modelcontextprotocol.modern.server.RequestStateCodec;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Ротация ключей requestState: запечатывание активным ключом,
- * открытие — активным, затем предыдущими. Поддержка бесшовной ротации секрета в кластере.
+ * requestState key rotation: sealing with the active key,
+ * opening with the active key, then previous ones. Seamless cluster secret rotation.
  */
 public class RotatingRequestStateCodec implements RequestStateCodec {
 

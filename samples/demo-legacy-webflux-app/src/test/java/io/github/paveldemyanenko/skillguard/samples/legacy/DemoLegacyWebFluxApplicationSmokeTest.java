@@ -18,7 +18,7 @@ import reactor.test.StepVerifier;
 import static org.assertj.core.api.Assertions.assertThat;
 
 /**
- * Smoke-тест demo-legacy-webflux-app на чистом окружении.
+ * Smoke test of demo-legacy-webflux-app on a clean context.
  */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 class DemoLegacyWebFluxApplicationSmokeTest {
@@ -40,7 +40,7 @@ class DemoLegacyWebFluxApplicationSmokeTest {
 				.assertNext(result -> {
 					assertThat(result.isError()).isFalse();
 					assertThat(((TextContent) result.content().get(0)).text())
-							.contains("Регламент деструктивных SQL");
+							.contains("Destructive SQL operations");
 				})
 				.verifyComplete();
 	}

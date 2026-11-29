@@ -5,8 +5,8 @@ import org.springframework.context.annotation.ConditionContext;
 import org.springframework.core.type.AnnotatedTypeMetadata;
 
 /**
- * Условие Legacy fallback-публикации: протокол SSE/STREAMABLE (дефолт — STREAMABLE)
- * и режим публикации HYBRID (по умолчанию) либо TOOL_FALLBACK_ONLY.
+ * Condition for Legacy fallback publication: protocol SSE/STREAMABLE (default STREAMABLE)
+ * and publication mode HYBRID (default) or TOOL_FALLBACK_ONLY.
  */
 public class LegacyToolFallbackCondition implements Condition {
 

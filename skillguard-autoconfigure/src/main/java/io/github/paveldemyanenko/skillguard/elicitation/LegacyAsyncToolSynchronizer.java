@@ -12,8 +12,8 @@ import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
 
 /**
- * Синхронизирует runtime-регистрации скиллов с Legacy Async-сервером (WebFlux):
- * addTool/removeTool и notifications/tools/list_changed, без блокировок event loop.
+ * Synchronizes runtime skill registrations with the Legacy Async server (WebFlux):
+ * addTool/removeTool and notifications/tools/list_changed, without blocking the event loop.
  */
 public class LegacyAsyncToolSynchronizer {
 

@@ -12,12 +12,12 @@ import org.springframework.ai.decision.answer.YesNoAnswer;
 import org.springframework.ai.decision.question.YesNoQuestion;
 
 /**
- * Эталонная реализация {@link SkillPolicyValidator} на Spring AI 2.1 Decision Models API
- *: типизированное yes/no решение с порогом уверенности {@code min-confidence}.
+ * Reference {@link SkillPolicyValidator} implementation on the Spring AI 2.1 Decision Models API
+ *: typed yes/no decision with a {@code min-confidence} threshold.
  *
- * <p>Вызывается только на старте/регистрации скилла (не на hot-path). Поддерживает локальный
- * запуск через Ollama — корпоративные скиллы не отправляются во внешние облака.
- * Любой сбой модели — fail-closed.
+ * <p>Invoked only at startup / skill registration (never on the hot path). Supports local
+ * execution via Ollama — corporate skills never leave for external clouds.
+ * Any model failure is fail-closed.
  */
 public class DecisionModelSkillPolicyValidator implements SkillPolicyValidator {
 

@@ -18,7 +18,7 @@ import io.modelcontextprotocol.modern.server.feature.ResourcesPage;
 import reactor.core.publisher.Mono;
 
 /**
- * Async-вариант {@link SkillResourceRepository} для {@code spring.ai.mcp.server.type=ASYNC}.
+ * Async variant of {@link SkillResourceRepository} for {@code spring.ai.mcp.server.type=ASYNC}.
  */
 public class AsyncSkillResourceRepository implements McpAsyncResourceRepository {
 

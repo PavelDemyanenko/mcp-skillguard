@@ -1,5 +1,5 @@
 # Backup Checklist
 
-- [ ] Резервная копия создана не позднее 24 часов назад
-- [ ] Проверена восстановимость копии
-- [ ] Копия хранится вне целевого сервера
+- [ ] Backup created no more than 24 hours ago
+- [ ] Restoreability of the backup verified
+- [ ] Backup stored off the target server

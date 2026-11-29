@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/logo-128.png" width="96" height="96" alt="Логотип MCP SkillGuard">
+  <img src="docs/assets/logo-512.png" width="220" alt="Логотип MCP SkillGuard">
 </p>
 
 <h1 align="center">MCP SkillGuard</h1>

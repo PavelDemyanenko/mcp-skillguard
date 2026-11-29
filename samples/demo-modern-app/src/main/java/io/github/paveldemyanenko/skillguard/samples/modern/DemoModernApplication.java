@@ -7,11 +7,11 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.context.annotation.Bean;
 
 /**
- * Demo-приложение Modern MCP (2026-07-28): Native Skills + MRTR Elicitation
+ * Modern MCP demo application (2026-07-28): Native Skills + MRTR Elicitation
  * (BOOLEAN_FORM, CHALLENGE_TEXT_FORM, URL_REDIRECT).
  *
- * <p><b>Не для продакшена:</b> URL-верификатор ниже — in-memory заглушка.
- * В продакшене замените бином интеграции с корпоративным сервисом подтверждений (SSO).
+ * <p><b>Not for production:</b> the URL verifier below is an in-memory stub.
+ * In production replace it with a bean integrating your corporate confirmation service (SSO).
  */
 @SpringBootApplication
 public class DemoModernApplication {
@@ -21,9 +21,9 @@ public class DemoModernApplication {
 	}
 
 	/**
-	 * DEMO-заглушка: считает любое подтверждение завершённым и совпадающим с инициатором.
-	 * Реальная реализация обязана криптографически сопоставлять пользователя SSO
-	 * с инициатором MCP-запроса.
+	 * DEMO stub: treats every confirmation as completed and matching the initiator.
+	 * A real implementation must cryptographically match the SSO user
+	 * against the MCP request initiator.
 	 */
 	@Bean
 	UrlElicitationVerifier demoUrlElicitationVerifier() {

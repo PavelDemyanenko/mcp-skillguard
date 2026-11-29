@@ -1,7 +1,7 @@
 package io.github.paveldemyanenko.skillguard.policy;
 
 /**
- * Скилл заблокирован policy-валидатором в режиме ENFORCE (fail-closed).
+ * Skill blocked by the policy validator in ENFORCE mode (fail-closed).
  */
 public class SkillPolicyViolationException extends RuntimeException {
 

@@ -16,8 +16,8 @@ import io.modelcontextprotocol.modern.server.feature.ToolsPage;
 import reactor.core.publisher.Mono;
 
 /**
- * Async-вариант {@link SkillToolRepository} для {@code spring.ai.mcp.server.type=ASYNC}.
- * Обработчик MRTR выполняет только операции в памяти — неблокирующий (NFR WebFlux).
+ * Async variant of {@link SkillToolRepository} for {@code spring.ai.mcp.server.type=ASYNC}.
+ * The MRTR handler performs in-memory operations only — non-blocking (WebFlux NFR).
  */
 public class AsyncSkillToolRepository implements McpAsyncToolRepository {
 

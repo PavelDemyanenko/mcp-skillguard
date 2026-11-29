@@ -5,7 +5,7 @@ import io.modelcontextprotocol.server.McpServerFeatures;
 import io.modelcontextprotocol.spec.McpSchema;
 
 /**
- * Фабрики Legacy tool-спецификаций (classic schema 2025-06-18 / 2025-11-25).
+ * Factories for Legacy tool specifications (classic schema 2025-06-18 / 2025-11-25).
  */
 public final class LegacyToolSpecifications {
 

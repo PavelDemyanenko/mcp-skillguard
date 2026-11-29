@@ -6,14 +6,14 @@ import java.util.Map;
 import io.github.paveldemyanenko.skillguard.core.SkillDefinition;
 
 /**
- * JSON Schema форм подтверждения: плоские {@code type: "object"} схемы.
+ * JSON Schemas of confirmation forms: flat {@code type: "object"} schemas.
  */
 public final class ElicitationSchemas {
 
 	private ElicitationSchemas() {
 	}
 
-	/** BOOLEAN_FORM: обязательный {@code confirmed}, опциональный {@code comment} (до 200 символов). */
+	/** BOOLEAN_FORM: required {@code confirmed}, optional {@code comment} (up to 200 characters). */
 	public static Map<String, Object> booleanForm() {
 		Map<String, Object> properties = new LinkedHashMap<>();
 		properties.put("confirmed", Map.of("type", "boolean", "description", "Confirm to receive the instruction"));
@@ -21,14 +21,14 @@ public final class ElicitationSchemas {
 		return Map.of("type", "object", "properties", properties, "required", java.util.List.of("confirmed"));
 	}
 
-	/** CHALLENGE_TEXT_FORM: обязательное строковое поле подтверждения. */
+	/** CHALLENGE_TEXT_FORM: required string confirmation field. */
 	public static Map<String, Object> challengeForm(String fieldName) {
 		Map<String, Object> properties = new LinkedHashMap<>();
 		properties.put(fieldName, Map.of("type", "string", "description", "Type the exact expected value to confirm"));
 		return Map.of("type", "object", "properties", properties, "required", java.util.List.of(fieldName));
 	}
 
-	/** Входная схема fallback-инструмента: operationContext и challenge-поле (если применимо). */
+	/** Fallback tool input schema: operationContext and the challenge field (when applicable). */
 	public static Map<String, Object> toolInputSchema(SkillDefinition definition, int maxContextLength) {
 		Map<String, Object> properties = new LinkedHashMap<>();
 		java.util.List<String> required = new java.util.ArrayList<>();

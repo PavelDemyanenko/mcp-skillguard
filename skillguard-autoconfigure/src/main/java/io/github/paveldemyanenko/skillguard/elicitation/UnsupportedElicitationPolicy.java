@@ -1,16 +1,16 @@
 package io.github.paveldemyanenko.skillguard.elicitation;
 
 /**
- * Политика при отсутствии поддержки Elicitation клиентом (Legacy).
+ * Policy when the client does not support Elicitation (Legacy).
  */
 public enum UnsupportedElicitationPolicy {
 
-	/** Отказать в выдаче инструкции (fail-closed). */
+	/** Deny the instruction (fail-closed). */
 	FAIL,
 
-	/** Выдать инструкцию без подтверждения, молча. */
+	/** Return the instruction without confirmation, silently. */
 	SKIP,
 
-	/** Выдать инструкцию без подтверждения с предупреждением в аудит. */
+	/** Return the instruction without confirmation, with an audit warning. */
 	WARN
 }

@@ -1,16 +1,16 @@
 package io.github.paveldemyanenko.skillguard.core;
 
 /**
- * Режим публикации скиллов.
+ * Skill publication mode.
  */
 public enum PublicationMode {
 
-	/** Нативное расширение и fallback-инструменты одновременно. */
+	/** Native extension and fallback tools together. */
 	HYBRID,
 
-	/** Только нативное расширение io.modelcontextprotocol/skills. */
+	/** Native io.modelcontextprotocol/skills extension only. */
 	NATIVE_ONLY,
 
-	/** Только MCP Tools + Elicitation. */
+	/** MCP Tools + Elicitation only. */
 	TOOL_FALLBACK_ONLY
 }
