@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: demo-legacy-webflux-app
+  main:
+    web-application-type: reactive
+  ai:
+    mcp:
+      server:
+        protocol: STREAMABLE
+        type: ASYNC
+
+mcp:
+  skill:
+    enabled: true
+    publication-mode: TOOL_FALLBACK_ONLY
+    on-elicitation-unsupported: FAIL
+    elicitation-timeout: 60s
+    skills:
+      - name: destructive-sql-guard
+        description: "Методология безопасного выполнения деструктивных SQL-операций"
+        instruction-location: classpath:skills/destructive-sql-guard/SKILL.md
+        require-confirmation: true
+        elicitation-strategy: BOOLEAN_FORM
+        confirmation-prompt: "Агент запрашивает регламент деструктивного SQL. Подтвердить?"
+
+      - name: repo-delete-guard
+        description: "Регламент необратимого удаления git-репозитория"
+        instruction: |
+          1. Запросите точное имя репозитория.
+          2. Проверьте резервную копию.
+          3. Удаляйте только после подтверждения.
+        require-confirmation: true
+        elicitation-strategy: CHALLENGE_TEXT_FORM
+        challenge-field-name: targetRepo
+        challenge-prompt: "Введите точное имя удаляемого репозитория:"

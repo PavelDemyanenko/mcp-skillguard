@@ -1,0 +1,46 @@
+spring:
+  application:
+    name: demo-modern-app
+  ai:
+    mcp:
+      server:
+        protocol: MODERN
+        modern:
+          # Минимум 32 байта; в кластере — общий секрет для всех реплик (см. README)
+          request-state-secret: ${MCP_REQUEST_STATE_SECRET:demo-only-secret-0123456789abcdef0123456789}
+          request-state-ttl: 5m
+
+mcp:
+  skill:
+    enabled: true
+    publication-mode: HYBRID
+    policy:
+      mode: ENFORCE
+    skills:
+      - name: destructive-sql-guard
+        description: "Методология безопасного выполнения деструктивных SQL-операций (DROP, TRUNCATE, массовый DELETE)"
+        instruction-location: classpath:skills/destructive-sql-guard/SKILL.md
+        references:
+          - classpath:skills/destructive-sql-guard/references/backup-checklist.md
+        require-confirmation: true
+        elicitation-strategy: CHALLENGE_TEXT_FORM
+        challenge-field-name: targetDatabase
+        challenge-prompt: "Для получения регламента введите точное имя целевой БД:"
+        allowed-tenants: []
+
+      - name: repo-delete-guard
+        description: "Регламент необратимого удаления git-репозитория"
+        instruction: |
+          1. Запросите у пользователя точное имя репозитория.
+          2. Убедитесь, что резервная копия существует.
+          3. Выполняйте удаление только после явного подтверждения.
+        require-confirmation: true
+        elicitation-strategy: BOOLEAN_FORM
+        confirmation-prompt: "Агент запрашивает регламент удаления репозитория. Подтвердить?"
+
+      - name: payment-approval
+        description: "Регламент проведения исходящих финансовых платежей"
+        instruction-location: classpath:skills/payment-approval/SKILL.md
+        require-confirmation: true
+        elicitation-strategy: URL_REDIRECT
+        confirmation-url-template: "https://approvals.example.internal/mcp/confirm/{requestId}"

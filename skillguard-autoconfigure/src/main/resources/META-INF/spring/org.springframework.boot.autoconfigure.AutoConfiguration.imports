@@ -1,0 +1,4 @@
+io.github.paveldemyanenko.skillguard.autoconfigure.SkillStarterAutoConfiguration
+io.github.paveldemyanenko.skillguard.autoconfigure.SkillModernMcpAutoConfiguration
+io.github.paveldemyanenko.skillguard.autoconfigure.SkillLegacySyncAutoConfiguration
+io.github.paveldemyanenko.skillguard.autoconfigure.SkillLegacyAsyncAutoConfiguration
