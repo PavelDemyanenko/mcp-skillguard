@@ -12,6 +12,7 @@
 
 <p align="center">
   <a href="https://github.com/PavelDemyanenko/mcp-skillguard/actions/workflows/ci.yml"><img src="https://github.com/PavelDemyanenko/mcp-skillguard/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
+  <a href="https://central.sonatype.com/artifact/io.github.paveldemyanenko/skillguard-spring-boot-starter"><img src="https://img.shields.io/maven-central/v/io.github.paveldemyanenko/skillguard-spring-boot-starter" alt="Maven Central"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT license"></a>
   <img src="https://img.shields.io/badge/Java-21%2B-blue" alt="Java 21+">
 </p>
