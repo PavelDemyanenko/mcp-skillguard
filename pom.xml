@@ -111,6 +111,9 @@
             <groupId>org.apache.maven.plugins</groupId>
             <artifactId>maven-gpg-plugin</artifactId>
             <version>3.2.8</version>
+            <configuration>
+              <keyName>A66ACB3592234EE8</keyName>
+            </configuration>
             <executions>
               <execution>
                 <id>sign-artifacts</id>
