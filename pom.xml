@@ -11,6 +11,29 @@
 
   <name>MCP SkillGuard Parent</name>
   <description>MCP SkillGuard: Skills over MCP with human-in-the-loop Elicitation (parent)</description>
+  <url>https://github.com/PavelDemyanenko/mcp-skillguard</url>
+
+  <licenses>
+    <license>
+      <name>MIT License</name>
+      <url>https://opensource.org/licenses/MIT</url>
+      <distribution>repo</distribution>
+    </license>
+  </licenses>
+
+  <developers>
+    <developer>
+      <id>PavelDemyanenko</id>
+      <name>Pavel Demyanenko</name>
+      <url>https://github.com/PavelDemyanenko</url>
+    </developer>
+  </developers>
+
+  <scm>
+    <connection>scm:git:https://github.com/PavelDemyanenko/mcp-skillguard.git</connection>
+    <developerConnection>scm:git:ssh://git@github.com/PavelDemyanenko/mcp-skillguard.git</developerConnection>
+    <url>https://github.com/PavelDemyanenko/mcp-skillguard</url>
+  </scm>
 
   <modules>
     <module>skillguard-autoconfigure</module>
