@@ -1,10 +1,24 @@
-# MCP SkillGuard
+<p align="center">
+  <img src="docs/assets/logo-128.png" width="96" height="96" alt="MCP SkillGuard logo">
+</p>
 
-[![CI](https://github.com/PavelDemyanenko/mcp-skillguard/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/PavelDemyanenko/mcp-skillguard/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-![Java 21+](https://img.shields.io/badge/Java-21%2B-blue)
+<h1 align="center">MCP SkillGuard</h1>
 
-**Skills over MCP with human-in-the-loop guardrails — a Spring Boot Starter.**
+<p align="center">
+  Skills over MCP with human-in-the-loop guardrails, run by your AI agent<br>
+  (Claude Code, Cursor, any MCP client): declarative SKILL.md instructions, tenant isolation,<br>
+  and nothing sensitive is handed over until a human <b>confirms</b>.
+</p>
+
+<p align="center">
+  <a href="https://github.com/PavelDemyanenko/mcp-skillguard/actions/workflows/ci.yml"><img src="https://github.com/PavelDemyanenko/mcp-skillguard/actions/workflows/ci.yml/badge.svg?branch=main" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT license"></a>
+  <img src="https://img.shields.io/badge/Java-21%2B-blue" alt="Java 21+">
+</p>
+
+<p align="center"><a href="README.ru.md">Русская версия</a></p>
+
+---
 
 MCP SkillGuard turns any Spring Boot MCP server into a skill provider: declarative
 `SKILL.md` instructions, SHA-256 manifests, tenant isolation, prompt-injection policy
